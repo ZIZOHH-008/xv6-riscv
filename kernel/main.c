@@ -15,6 +15,16 @@ main()
     printkinit();
     printk("\n");
     printk("xv6 kernel is booting\n");
+#ifdef SCHEDULER_MLFQ
+    printk("Scheduler: MLFQ\n");
+#else
+    printk("Scheduler: Round Robin\n");
+#endif
+#ifdef SCHEDULER_MLFQ
+    printk("MLFQ queues: 3\n");
+    printk("MLFQ quantums: Q0=5, Q1=10, Q2=15 ticks\n");
+    printk("MLFQ boost interval: 100 ticks\n");
+#endif
     printk("\n");
     kinit();            // physical page allocator
     kvminit();          // create kernel page table
